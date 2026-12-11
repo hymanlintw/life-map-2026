@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新年度人生地圖與具體行動計畫｜12個問題梳理系統</title>
+  <!-- Google Fonts: Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFFBF5',
+            sun: '#F59E0B',
+            sprout: '#10B981',
+            coral: '#FB7185',
+            sky: '#0EA5E9',
+            ink: '#1E293B',
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(245, 158, 11, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.04)',
+            glow: '0 0 25px rgba(245, 158, 11, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFBF5;
+      color: #1E293B;
+      font-family: 'Noto Sans TC', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* 柔和晨曦背景光暈 */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .blob-1 {
+      position: absolute;
+      top: -10%;
+      left: -8%;
+      width: 46vw;
+      height: 46vw;
+      max-width: 560px;
+      max-height: 560px;
+      background: radial-gradient(circle, rgba(254, 215, 170, 0.45) 0%, rgba(255, 251, 245, 0) 70%);
+      border-radius: 50%;
+      animation: floatSlow 14s ease-in-out infinite alternate;
+    }
+    .blob-2 {
+      position: absolute;
+      top: 15%;
+      right: -10%;
+      width: 42vw;
+      height: 42vw;
+      max-width: 520px;
+      max-height: 520px;
+      background: radial-gradient(circle, rgba(167, 243, 208, 0.4) 0%, rgba(255, 251, 245, 0) 70%);
+      border-radius: 50%;
+      animation: floatSlow 18s ease-in-out infinite alternate-reverse;
+    }
+    .blob-3 {
+      position: absolute;
+      bottom: -15%;
+      left: 25%;
+      width: 50vw;
+      height: 50vw;
+      max-width: 600px;
+      max-height: 600px;
+      background: radial-gradient(circle, rgba(254, 205, 211, 0.3) 0%, rgba(255, 251, 245, 0) 70%);
+      border-radius: 50%;
+      animation: floatSlow 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatSlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, 18px) scale(1.06); }
+    }
+
+    /* 自訂滑桿樣式 */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #F59E0B;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* 隱藏水平捲軸但保留滑動 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 淡入動畫 */
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 列印 / PDF 最佳化樣式 */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #1E293B !important;
+      }
+      .no-print, .ambient-bg, header, #tab-nav, #toast-container, #confirm-modal {
+        display: none !important;
+      }
+      #section-5 {
+        display: block !important;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .shadow-soft, .shadow-md, .shadow-lg {
+        box-shadow: none !important;
+        border: 1px solid #E2E8F0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-200 selection:text-ink">
+
+  <!-- 柔和暖色光暈背景 -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob-1"></div>
+    <div class="blob-2"></div>
+    <div class="blob-3"></div>
+  </div>
+
+  <!-- 頂部導覽與工具列 -->
+  <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-amber-100/80 no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- 品牌標題 -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-emerald-400 flex items-center justify-center text-white text-xl shadow-md shrink-0">
+            ☀️
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-ink flex items-center gap-2">
+              新年度人生地圖與行動計畫
+              <span class="hidden sm:inline-flex text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">12題梳理系統</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500">花一個美好的時光，用明亮的心情，把明年走成你喜歡的樣子</p>
+          </div>
+        </div>
+
+        <!-- 右上角操作按鈕 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="save-status" class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            💾 已自動存檔
+          </span>
+          <button type="button" onclick="loadSampleData()" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl bg-amber-100/90 hover:bg-amber-200 text-amber-900 transition active:scale-95">
+            ✨ 載入範例資料
+          </button>
+          <button type="button" onclick="openClearModal()" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium px-3 py-2 rounded-xl bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 transition active:scale-95">
+            🗑️ 清空重填
+          </button>
+        </div>
+      </div>
+
+      <!-- 整體進度條 -->
+      <div class="mt-3 flex items-center gap-3">
+        <div class="flex-1 h-2.5 bg-amber-100/80 rounded-full overflow-hidden">
+          <div id="overall-progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-emerald-400 to-sky-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <span id="overall-progress-text" class="text-xs font-bold text-amber-700 whitespace-nowrap">完成度 0%</span>
+      </div>
+    </div>
+
+    <!-- 五大篇章導覽列 -->
+    <nav id="tab-nav" class="max-w-5xl mx-auto px-4 sm:px-6 pb-2.5 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-2 min-w-max">
+        <button type="button" data-tab="1" onclick="switchTab(1)" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5">
+          🌱 現狀盤點篇 <span class="text-xs opacity-75">Q01-03</span>
+        </button>
+        <button type="button" data-tab="2" onclick="switchTab(2)" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5">
+          🌤️ 困擾梳理篇 <span class="text-xs opacity-75">Q04-06</span>
+        </button>
+        <button type="button" data-tab="3" onclick="switchTab(3)" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5">
+          ☀️ 理想生活篇 <span class="text-xs opacity-75">Q07-09</span>
+        </button>
+        <button type="button" data-tab="4" onclick="switchTab(4)" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5">
+          🚀 行動框架篇 <span class="text-xs opacity-75">Q10-12</span>
+        </button>
+        <button type="button" data-tab="5" onclick="switchTab(5)" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5">
+          🗺️ 年度人生地圖 & AI洞察
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24">
+
+    <!-- ==================== 第一篇：現狀盤點篇 (Q01-Q03) ==================== -->
+    <section id="section-1" class="tab-section space-y-6 fade-in">
+      <!-- 篇章橫幅 -->
+      <div class="rounded-3xl bg-gradient-to-r from-emerald-50 via-teal-50 to-amber-50 border border-emerald-200/70 p-6 sm:p-7 shadow-soft">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 text-emerald-700 text-xs font-bold mb-2 shadow-sm">
+          🌱 第一篇・現狀盤點
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">先看清自己站在哪 —— 3個錨點定座標</h2>
+        <p class="text-slate-600 mt-1.5 text-sm sm:text-base">不帶批判、溫柔地誠實面對現在的財務、關係與時間，這是給自己最好的起點。</p>
+      </div>
+
+      <!-- Q01 財務現狀 -->
+      <article class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-amber-100/80">
+        <div class="flex items-start gap-3.5 mb-5">
+          <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 font-extrabold flex items-center justify-center shrink-0 text-lg">01</span>
+          <div>
+            <h3 class="text-xl font-bold text-ink">我的財務現狀如何？</h3>
+            <p class="text-sm text-slate-500 mt-0.5">填寫大約的台幣金額即可，系統會自動幫你算出真實的「自由月數」。</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-amber-50/50 p-4 rounded-2xl border border-amber-100">
+            <label for="q1-income" class="block text-xs font-bold text-slate-600 mb-1.5">💰 每月收入（元）</label>
+            <input type="number" id="q1-income" min="0" step="1000" placeholder="例如：55000" oninput="updateField('q1.income', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-amber-200 focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none font-semibold text-ink" />
+          </div>
+          <div class="bg-rose-50/40 p-4 rounded-2xl border border-rose-100">
+            <label for="q1-expense" class="block text-xs font-bold text-slate-600 mb-1.5">🛍️ 每月支出（元）</label>
+            <input type="number" id="q1-expense" min="0" step="1000" placeholder="例如：35000" oninput="updateField('q1.expense', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-rose-200 focus:ring-2 focus:ring-rose-400 focus:border-rose-400 outline-none font-semibold text-ink" />
+          </div>
+          <div class="bg-emerald-50/50 p-4 rounded-2xl border border-emerald-100">
+            <label for="q1-savings" class="block text-xs font-bold text-slate-600 mb-1.5">🏦 目前存款（元）</label>
+            <input type="number" id="q1-savings" min="0" step="10000" placeholder="例如：280000" oninput="updateField('q1.savings', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-emerald-200 focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 outline-none font-semibold text-ink" />
+          </div>
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
+            <label for="q1-debt" class="block text-xs font-bold text-slate-600 mb-1.5">🧾 目前負債（元）</label>
+            <input type="number" id="q1-debt" min="0" step="10000" placeholder="例如：0" oninput="updateField('q1.debt', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 focus:ring-2 focus:ring-sky-400 focus:border-sky-400 outline-none font-semibold text-ink" />
+          </div>
+        </div>
+
+        <!-- 自由月數與結餘視覺化卡片 -->
+        <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200/80 p-5 flex items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-bold text-amber-700 uppercase tracking-wider">自由月數 ＝ 存款 ÷ 每月支出</div>
+              <div class="mt-1 flex items-baseline gap-1.5">
+                <span id="q1-freedom-months" class="text-3xl sm:text-4xl font-extrabold text-amber-600">--</span>
+                <span class="text-sm font-bold text-amber-800">個月</span>
+              </div>
+              <p id="q1-freedom-tip" class="text-xs sm:text-sm text-amber-900/80 mt-1.5">輸入存款與每月支出，看見你的底氣數字。</p>
+            </div>
+            <div class="text-4xl">🛡️</div>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200/80 p-5 flex items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-bold text-emerald-700 uppercase tracking-wider">每月結餘 ＝ 月收入 － 月支出</div>
+              <div class="mt-1 flex items-baseline gap-1.5">
+                <span id="q1-monthly-surplus" class="text-3xl sm:text-4xl font-extrabold text-emerald-600">--</span>
+                <span class="text-sm font-bold text-emerald-800">元 / 月</span>
+              </div>
+              <p id="q1-surplus-tip" class="text-xs sm:text-sm text-emerald-900/80 mt-1.5">每個月留給未來自己的能量儲備。</p>
+            </div>
+            <div class="text-4xl">🌱</div>
+          </div>
+        </div>
+
+        <div class="mt-5 rounded-2xl bg-amber-50/70 border-l-4 border-amber-400 px-4 py-3 text-sm text-amber-900 font-medium">
+          💡 「這個數字，比『我有沒有錢』更接近真實安全感。」
+        </div>
+      </article>
+
+      <!-- Q02 關係現狀 -->
+      <article class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-amber-100/80">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div class="flex items-start gap-3.5">
+            <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 font-extrabold flex items-center justify-center shrink-0 text-lg">02</span>
+            <div>
+              <h3 class="text-xl font-bold text-ink">我的關係現狀如何？</h3>
+              <p class="text-sm text-slate-500 mt-0.5">列出生活裡最重要的 5～10 個人，誠實標記他們帶給你的能量感受。</p>
+            </div>
+          </div>
+          <button type="button" onclick="addRelationRow()" id="btn-add-relation" class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold text-sm border border-emerald-200 transition active:scale-95">
+            ＋ 新增重要的人
+          </button>
+        </div>
+
+        <!-- 關係列表 -->
+        <div id="q2-relation-list" class="space-y-3"></div>
+
+        <!-- 能量財務報表視覺化 -->
+        <div class="mt-6 rounded-2xl bg-slate-50/90 border border-slate-200/80 p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h4 class="text-sm font-bold text-ink">📊 我的關係「能量財務報表」</h4>
+            <div id="q2-stats-text" class="flex flex-wrap items-center gap-3 text-xs font-bold">
+              <span class="text-emerald-600">🌿 滋養我：0 人</span>
+              <span class="text-rose-500">⚡ 消耗我：0 人</span>
+              <span class="text-slate-500">🌫️ 說不清：0 人</span>
+            </div>
+          </div>
+          <div class="w-full h-4 rounded-full bg-slate-200 overflow-hidden flex">
+            <div id="q2-bar-nourish" class="bg-emerald-400 h-full transition-all duration-500" style="width: 0%"></div>
+            <div id="q2-bar-drain" class="bg-rose-400 h-full transition-all duration-500" style="width: 0%"></div>
+            <div id="q2-bar-unclear" class="bg-slate-400 h-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="mt-5 rounded-2xl bg-emerald-50/70 border-l-4 border-emerald-400 px-4 py-3 text-sm text-emerald-900 font-medium">
+          💡 「你把時間給了誰，很多時候，也是在把人生給誰。關係，是一張看不見的能量財務報表。」
+        </div>
+      </article>
+
+      <!-- Q03 時間現狀 -->
+      <article class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-amber-100/80">
+        <div class="flex items-start gap-3.5 mb-5">
+          <span class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 font-extrabold flex items-center justify-center shrink-0 text-lg">03</span>
+          <div>
+            <h3 class="text-xl font-bold text-ink">我的時間現狀如何？</h3>
+            <p class="text-sm text-slate-500 mt-0.5">拖曳滑桿或輸入每天平均花費的小時數（支援 0.5 小時，目標合計 24 小時）。</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- 左側滑桿區 -->
+          <div class="lg:col-span-7 space-y-3.5" id="q3-sliders-container"></div>
+
+          <!-- 右側圓餅圖與總時數 -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center bg-sky-50/40 rounded-2xl p-5 border border-sky-100">
+            <div class="w-56 h-56 relative">
+              <canvas id="q3-chart"></canvas>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                <span class="text-xs font-semibold text-slate-500">每日合計</span>
+                <span id="q3-total-hours" class="text-2xl font-extrabold text-ink">24.0</span>
+                <span class="text-xs font-semibold text-slate-500">小時</span>
+              </div>
+            </div>
+            <div id="q3-hour-alert" class="mt-4 text-center text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl bg-emerald-100 text-emerald-800">
+              ✨ 剛好 24 小時！時間分配一目了然
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 rounded-2xl bg-sky-50/70 border-l-4 border-sky-400 px-4 py-3 text-sm text-sky-900 font-medium">
+          💡 「時間分配，就是你真實優先順序的顯示器。嘴上說什麼不重要，時間花在哪裡才重要。」
+        </div>
+      </article>
+
+      <!-- 下一步按鈕 -->
+      <div class="flex justify-end">
+        <button type="button" onclick="switchTab(2)" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-white font-bold shadow-md transition active:scale-95 flex items-center gap-2">
+          前往下一篇：🌤️ 困擾梳理篇 <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 第二篇：困擾梳理篇 (Q04-Q06) ==================== -->
+    <section id="section-2" class="tab-section hidden space-y-6 fade-in">
+      <div class="rounded-3xl bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 border border-amber-200/70 p-6 sm:p-7 shadow-soft">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 text-amber-700 text-xs font-bold mb-2 shadow-sm">
+          🌤️ 第二篇・困擾梳理
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">把「卡住」的具體寫出來 —— 焦慮就少一半</h2>
+        <p class="text-slate-600 mt-1.5 text-sm sm:text-base">當我們把腦中模糊的烏雲寫成具體的文字，它就不再可怕，而是可以被解決的題目。</p>
+      </div>
+
+      <!-- Q04 最近最困擾我的3件事 -->
+      <article class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-amber-100/80">
+        <div class="flex items-start gap-3.5 mb-5">
+          <span class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 font-extrabold flex items-center justify-center shrink-0 text-lg">04</span>
+          <div>
+            <h3 class="text-xl font-bold text-ink">最近最困擾我的 3 件事是什麼？</h3>
+            <p class="text-sm text-slate-500 mt-0.5">不要寫模糊的「我太累了 / 工作很煩 / 最近狀態不好」，試著寫具體，例如：「我想到上班就煩，但不知道能換什麼工作」。</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-rose-50/40 border border-rose-100 p-4">
+            <label for="q4-0" class="block text-sm font-bold text-rose-700 mb-2">☁️ 困擾 1</label>
+            <textarea id="q4-0" rows="3" placeholder="寫下具體的情境與感受..." oninput="updateTrouble(0, this.value)" class="w-full p-3 rounded-xl bg-white border border-rose-200/80 focus:ring-2 focus:ring-rose-300 outline-none text-sm text-ink resize-none"></textarea>
+          </div>
+          <div class="rounded-2xl bg-amber-50/40 border border-amber-100 p-4">
+            <label for="q4-1" class="block text-sm font-bold text-amber-700 mb-2">☁️ 困擾 2</label>
+            <textarea id="q4-1" rows="3" placeholder="寫下具體的情境與感受..." oninput="updateTrouble(1, this.value)" class="w-full p-3 rounded-xl bg-white border border-amber-200/80 focus:ring-2 focus:ring-amber-300 outline-none text-sm text-ink resize-none"></textarea>
+          </div>
+          <div class="rounded-2xl bg-sky-50/40 border border-sky-100 p-4">
+            <label for="q4-2" class="block text-sm font-bold text-sky-700 mb-2">☁️ 困擾 3</label>
+            <textarea id="q4-2" rows="3" placeholder="寫下具體的情境與感受..." oninput="updateTrouble(2, this.value)" class="w-full p-3 rounded-xl bg-white border border-sky-200/80 focus:ring-2 focus:ring-sky-300 outline-none text-sm text-ink resize-none"></textarea>
+          </div>
+        </div>
+
+        <div class="mt-5 rounded-2xl bg-rose-50/70 border-l-4 border-rose-400 px-4 py-3 text-sm text-rose-900 font-medium">
+          💡 「模糊的焦慮，是壓在背上的霧。具體的焦慮，是擺在桌上的物件。」（模糊 → 具體）
+        </div>
+      </article>
+
+      <!-- Q05 這些困擾背後，我做過什麼努力？ -->
+      <article class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-amber-100/80">
+        <div class="flex items-start gap-3.5 mb-5">
+          <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 font-extrabold flex items-center justify-center shrink-0 text-lg">05</span>
+          <div>
+            <h3 class="text-xl font-bold text-ink">這些困擾背後，我做過什麼努力？效果如何？</h3>
+            <p class="text-sm text-slate-500 mt-0.5">以下已自動帶入你在 Q04 寫下的 3 件困擾，試著客觀回顧曾經嘗試過的方法。</p>
+          </div>
+        </div>
+
+        <div id="q5-efforts-container" class="space-y-4"></div>
+
+        <div class="mt-5 rounded-2xl bg-amber-50/70 border-l-4 border-amber-400 px-4 py-3 text-sm text-amber-900 font-medium">
+          💡 「這一步不是檢討自己，而是看清哪些動作有效，哪些只是在白費力氣。」
+        </div>
+      </article>
+
+      <!-- Q06 哪一個是真正卡住我的？ -->
+      <article class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-amber-100/80">
+        <div class="flex items-start gap-3.5 mb-5">
+          <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 font-extrabold flex items-center justify-center shrink-0 text-lg">06</span>
+          <div>
+            <h3 class="text-xl font-bold text-ink">哪一個是真正卡住我的，哪些只是被連帶影響？</h3>
+            <p class="text-sm text-slate-500 mt-0.5">如果只能先解決 1 件，請點擊鎖定你最想先解決的「核心主問題」。</p>
+          </div>
+        </div>
+
+        <div id="q6-selector-container" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5"></div>
+
+        <div class="bg-emerald-50/40 rounded-2xl p-4 border border-emerald-100">
+          <label for="q6-impact" class="block text-sm font-bold text-emerald-800 mb-2">✨ 如果這個主問題解決了，其他問題會怎麼跟著變輕？</label>
+          <textarea id="q6-impact" rows="3" placeholder="例如：如果我釐清了職涯方向，晚上就不會焦慮到滑手機熬夜，體力和心情也會跟著好起來..." oninput="updateField('q6.impact', this.value)" class="w-full p-3.5 rounded-xl bg-white border border-emerald-200 focus:ring-2 focus:ring-emerald-400 outline-none text-sm text-ink"></textarea>
+        </div>
+
+        <div class="mt-5 rounded-2xl bg-emerald-50/70 border-l-4 border-emerald-400 px-4 py-3 text-sm text-emerald-900 font-medium">
+          💡 「90% 的內耗，都因為沒分清主問題和伴隨問題。」
+        </div>
+      </article>
+
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" onclick="switchTab(1)" class="px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 text-slate-600 font-bold border border-slate-200 transition active:scale-95">
+          ← 上一篇
+        </button>
+        <button type="button" onclick="switchTab(3)" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-white font-bold shadow-md transition active:scale-95 flex items-center gap-2">
+          前往下一篇：☀️ 理想生活篇 <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 第三篇：理想生活篇 (Q07-Q09) ==================== -->
+    <section id="section-3" class="tab-section hidden space-y-6 fade-in">
+      <div class="rounded-3xl bg-gradient-to-r from-yellow-50 via-amber-50 to-emerald-50 border border-amber-200/80 p-6 sm:p-7 shadow-soft">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 text-amber-600 text-xs font-bold mb-2 shadow-sm">
+          ☀️ 第三篇・理想生活
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">顆粒度越細，越知道下一步去哪</h2>
+        <p class="text-slate-600 mt-1.5 text-sm sm:text-base">閉上眼睛想像 5 年後某個普通的週三，陽光灑進來的樣子，把畫面描繪得越具體越好。</p>
+      </div>
+
+      <!-- Q07 5年後理想的一天 -->
+      <article class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-amber-100/80">
+        <div class="flex items-start gap-3.5 mb-6">
+          <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 font-extrabold flex items-center justify-center shrink-0 text-lg">07</span>
+          <div>
+            <h3 class="text-xl font-bold text-ink">5 年後理想的一天，是什麼樣？</h3>
+            <p class="text-sm text-slate-500 mt-0.5">順著時間軸，寫下你最嚮往的日常節奏。</p>
+          </div>
+        </div>
+
+        <div class="relative pl-6 sm:pl-8 border-l-2 border-amber-200 space-y-5">
+          <div class="relative">
+            <span class="absolute -left-[35px] sm:-left-[43px] top-1 w-7 h-7 rounded-full bg-amber-100 border-2 border-amber-400 flex items-center justify-center text-sm">🌅</span>
+            <label for="q7-wake" class="block text-sm font-bold text-ink mb-1.5">幾點醒？和誰一起？早晨的氛圍是什麼？</label>
+            <input type="text" id="q7-wake" placeholder="例如：早上 7:30 自然醒，和伴侶一起手沖咖啡，陽光灑在陽台的植物上..." oninput="updateField('q7.wake', this.value)" class="w-full px-4 py-2.5 rounded-xl bg-amber-50/40 border border-amber-200/80 focus:bg-white focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+          </div>
+
+          <div class="relative">
+            <span class="absolute -left-[35px] sm:-left-[43px] top-1 w-7 h-7 rounded-full bg-emerald-100 border-2 border-emerald-400 flex items-center justify-center text-sm">💼</span>
+            <label for="q7-morning" class="block text-sm font-bold text-ink mb-1.5">上午做什麼工作？在哪裡工作？</label>
+            <input type="text" id="q7-morning" placeholder="例如：在明亮的書房遠距工作，專注於自己擅長且有成就感的專案..." oninput="updateField('q7.morning', this.value)" class="w-full px-4 py-2.5 rounded-xl bg-emerald-50/40 border border-emerald-200/80 focus:bg-white focus:ring-2 focus:ring-emerald-400 outline-none text-sm" />
+          </div>
+
+          <div class="relative">
+            <span class="absolute -left-[35px] sm:-left-[43px] top-1 w-7 h-7 rounded-full bg-sky-100 border-2 border-sky-400 flex items-center justify-center text-sm">🏡</span>
+            <label for="q7-home" class="block text-sm font-bold text-ink mb-1.5">幾點結束工作 / 回家？</label>
+            <input type="text" id="q7-home" placeholder="例如：下午 5:30 準時收工，去公園慢跑或健身 40 分鐘..." oninput="updateField('q7.home', this.value)" class="w-full px-4 py-2.5 rounded-xl bg-sky-50/40 border border-sky-200/80 focus:bg-white focus:ring-2 focus:ring-sky-400 outline-none text-sm" />
+          </div>
+
+          <div class="relative">
+            <span class="absolute -left-[35px] sm:-left-[43px] top-1 w-7 h-7 rounded-full bg-rose-100 border-2 border-rose-400 flex items-center justify-center text-sm">🍵</span>
+            <label for="q7-evening" class="block text-sm font-bold text-ink mb-1.5">晚上怎麼放鬆？吃什麼、做什麼？</label>
+            <input type="text" id="q7-evening" placeholder="例如：自己煮一頓健康晚餐，和家人聊聊天、看半小時書或追一集喜歡的劇..." oninput="updateField('q7.evening', this.value)" class="w-full px-4 py-2.5 rounded-xl bg-rose-50/40 border border-rose-200/80 focus:bg-white focus:ring-2 focus:ring-rose-400 outline-none text-sm" />
+          </div>
+
+          <div class="relative">
+            <span class="absolute -left-[35px] sm:-left-[43px] top-1 w-7 h-7 rounded-full bg-indigo-100 border-2 border-indigo-400 flex items-center justify-center text-sm">🌙</span>
+            <label for="q7-sleep" class="block text-sm font-bold text-ink mb-1.5">幾點睡覺？入睡前的心情是什麼？</label>
+            <input type="text" id="q7-sleep" placeholder="例如：晚上 11:00 放下手機，心裡踏實平靜地入睡，期待明天..." oninput="updateField('q7.sleep', this.value)" class="w-full px-4 py-2.5 rounded-xl bg-indigo-50/40 border border-indigo-200/80 focus:bg-white focus:ring-2 focus:ring-indigo-400 outline-none text-sm" />
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-2xl bg-amber-50/70 border-l-4 border-amber-400 px-4 py-3 text-sm text-amber-900 font-medium">
+          💡 「原來你想要的，不是更多，而是更具體的好。」
+        </div>
+      </article>
+
+      <!-- Q08 在那個理想裡，我身邊有誰？ -->
+      <article class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-amber-100/80">
+        <div class="flex items-start gap-3.5 mb-5">
+          <span class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 font-extrabold flex items-center justify-center shrink-0 text-lg">08</span>
+          <div>
+            <h3 class="text-xl font-bold text-ink">在那個理想裡，我身邊有誰？</h3>
+            <p class="text-sm text-slate-500 mt-0.5">寫下 5 個人，以及他們為什麼還在那裡、你們是什麼關係。</p>
+          </div>
+        </div>
+
+        <div id="q8-people-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 mb-5"></div>
+
+        <div class="bg-rose-50/40 rounded-2xl p-4 border border-rose-100">
+          <label for="q8-reflection" class="block text-sm font-bold text-rose-800 mb-2">🪞 溫柔覺察：誰沒有出現？誰的位置發生了變化？</label>
+          <textarea id="q8-reflection" rows="2" placeholder="寫下你的觀察與感受..." oninput="updateField('q8.reflection', this.value)" class="w-full p-3 rounded-xl bg-white border border-rose-200 focus:ring-2 focus:ring-rose-300 outline-none text-sm text-ink"></textarea>
+        </div>
+
+        <div class="mt-5 rounded-2xl bg-rose-50/70 border-l-4 border-rose-400 px-4 py-3 text-sm text-rose-900 font-medium">
+          💡 「你寫的不是未來，是你現在心裡真正在乎的人。」
+        </div>
+      </article>
+
+      <!-- Q09 理想裡的我，與現在做的事差距在哪？ -->
+      <article class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-amber-100/80">
+        <div class="flex items-start gap-3.5 mb-5">
+          <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 font-extrabold flex items-center justify-center shrink-0 text-lg">09</span>
+          <div>
+            <h3 class="text-xl font-bold text-ink">理想裡的我，與現在做的事差距在哪？</h3>
+            <p class="text-sm text-slate-500 mt-0.5">勾選差距來源，並對照「現在的我」與「5年後的我」。</p>
+          </div>
+        </div>
+
+        <!-- 差距來源多選標籤 -->
+        <div class="mb-5">
+          <span class="block text-xs font-bold text-slate-500 mb-2">差距可能來自（可複選）：</span>
+          <div id="q9-tags-container" class="flex flex-wrap gap-2.5"></div>
+        </div>
+
+        <!-- 左右對照 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+            <label for="q9-now" class="block text-sm font-bold text-slate-700 mb-2">📍 現在的我在做什麼？</label>
+            <textarea id="q9-now" rows="3" placeholder="例如：每天被動處理雜事，下班太累只想滑手機，沒有固定累積作品..." oninput="updateField('q9.now', this.value)" class="w-full p-3 rounded-xl bg-white border border-slate-200 focus:ring-2 focus:ring-amber-400 outline-none text-sm"></textarea>
+          </div>
+          <div class="bg-emerald-50/50 rounded-2xl p-4 border border-emerald-200/80">
+            <label for="q9-future" class="block text-sm font-bold text-emerald-800 mb-2">🌟 5 年後的我在做什麼？</label>
+            <textarea id="q9-future" rows="3" placeholder="例如：擁有可帶著走的專業技能，每週運動三次，有穩定的被動儲蓄與好人脈..." oninput="updateField('q9.future', this.value)" class="w-full p-3 rounded-xl bg-white border border-emerald-200 focus:ring-2 focus:ring-emerald-400 outline-none text-sm"></textarea>
+          </div>
+        </div>
+
+        <div>
+          <label for="q9-gap" class="block text-sm font-bold text-ink mb-1.5">🗺️ 具體差距整理（這就是你的成長地圖）</label>
+          <textarea id="q9-gap" rows="2" placeholder="綜合來看，最關鍵的 1～2 個差距是什麼？" oninput="updateField('q9.gap', this.value)" class="w-full p-3.5 rounded-xl bg-amber-50/30 border border-amber-200/80 focus:bg-white focus:ring-2 focus:ring-amber-400 outline-none text-sm"></textarea>
+        </div>
+
+        <div class="mt-5 rounded-2xl bg-emerald-50/70 border-l-4 border-emerald-400 px-4 py-3 text-sm text-emerald-900 font-medium">
+          💡 「差距不是問題 —— 差距是地圖。因為你終於知道：下一步該往哪裡走。」
+        </div>
+      </article>
+
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" onclick="switchTab(2)" class="px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 text-slate-600 font-bold border border-slate-200 transition active:scale-95">
+          ← 上一篇
+        </button>
+        <button type="button" onclick="switchTab(4)" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-white font-bold shadow-md transition active:scale-95 flex items-center gap-2">
+          前往下一篇：🚀 行動框架篇 <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 第四篇：行動框架篇 (Q10-Q12) ==================== -->
+    <section id="section-4" class="tab-section hidden space-y-6 fade-in">
+      <div class="rounded-3xl bg-gradient-to-r from-sky-50 via-emerald-50 to-amber-50 border border-sky-200/70 p-6 sm:p-7 shadow-soft">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 text-sky-700 text-xs font-bold mb-2 shadow-sm">
+          🚀 第四篇・行動框架
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">人生不是規劃 5 年 —— 是規劃「下一步」</h2>
+        <p class="text-slate-600 mt-1.5 text-sm sm:text-base">把宏大的願景收斂成未來 90 天的唯一主線，再縮小到「今晚就能做完」的一小步。</p>
+      </div>
+
+      <!-- Q10 接下來90天，最重要的1件事 -->
+      <article class="bg-gradient-to-br from-amber-50 via-white to-yellow-50/60 rounded-3xl p-6 sm:p-8 shadow-soft border-2 border-amber-300/80">
+        <div class="flex items-start gap-3.5 mb-5">
+          <span class="w-10 h-10 rounded-2xl bg-amber-400 text-white font-extrabold flex items-center justify-center shrink-0 text-lg shadow-sm">10</span>
+          <div>
+            <h3 class="text-xl font-bold text-ink">接下來 90 天，最重要的 1 件事是什麼？</h3>
+            <p class="text-sm text-amber-800/80 mt-0.5 font-medium">不要列 10 件事，只寫 1 件！如果接下來 90 天只能做好一件事，做成什麼，會讓我真的為自己驕傲？</p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label for="q10-main" class="block text-sm font-bold text-amber-900 mb-2">🏆 接下來 90 天的唯一主線</label>
+            <textarea id="q10-main" rows="3" placeholder="例如：完成一份讓自己滿意的作品集與履歷，並完成 5 場理想職位的面試..." oninput="updateField('q10.main', this.value)" class="w-full p-4 rounded-2xl bg-white border-2 border-amber-200 focus:border-amber-400 focus:ring-2 focus:ring-amber-200 outline-none text-base font-semibold text-ink shadow-sm"></textarea>
+          </div>
+          <div>
+            <label for="q10-downgrade" class="block text-xs font-bold text-slate-500 mb-1.5">⏸️ 其他事情先暫時降級（寫下來，讓自己安心先放一邊）</label>
+            <input type="text" id="q10-downgrade" placeholder="例如：暫緩學第三外語、減少無意義的聚餐應酬..." oninput="updateField('q10.downgrade', this.value)" class="w-full px-4 py-2.5 rounded-xl bg-white/80 border border-slate-200 focus:ring-2 focus:ring-amber-300 outline-none text-sm" />
+          </div>
+        </div>
+      </article>
+
+      <!-- Q11 這1件事的「下一步」是什麼？ -->
+      <article class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-amber-100/80">
+        <div class="flex items-start gap-3.5 mb-5">
+          <span class="w-10 h-10 rounded-2xl bg-emerald-500 text-white font-extrabold flex items-center justify-center shrink-0 text-lg shadow-sm">11</span>
+          <div>
+            <h3 class="text-xl font-bold text-ink">這 1 件事的「下一步」是什麼？</h3>
+            <p class="text-sm text-slate-500 mt-0.5">小到今晚就能做！點擊下方靈感標籤可直接參考套用。</p>
+          </div>
+        </div>
+
+        <!-- 靈感標籤 -->
+        <div class="flex flex-wrap gap-2 mb-5">
+          <button type="button" onclick="applyStepExample('明早 7 點', '穿上球鞋，下樓快走 10 分鐘')" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition">
+            🏃 鍛鍊 → 明早7點，下樓走10分鐘
+          </button>
+          <button type="button" onclick="applyStepExample('週三晚上 8 點', '打開舊履歷檔案，更新一版最新經歷')" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 transition">
+            💼 換工作 → 週三晚上，更新一版履歷
+          </button>
+          <button type="button" onclick="applyStepExample('今晚 9 點', '打開網銀，設定每月發薪日自動轉帳存錢')" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 transition">
+            💰 開始存錢 → 今晚設定自動轉帳
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-1">
+            <label for="q11-time" class="block text-xs font-bold text-slate-600 mb-1.5">⏰ 執行時間</label>
+            <input type="text" id="q11-time" placeholder="例如：今晚 9 點" oninput="updateField('q11.time', this.value)" class="w-full px-4 py-3 rounded-xl bg-emerald-50/40 border border-emerald-200 focus:bg-white focus:ring-2 focus:ring-emerald-400 outline-none text-sm font-bold text-ink" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="q11-action" class="block text-xs font-bold text-slate-600 mb-1.5">👣 極小行動內容（不用完美，開始就好）</label>
+            <input type="text" id="q11-action" placeholder="例如：打開電腦建立一個『新作品集』資料夾並寫下 3 個標題" oninput="updateField('q11.action', this.value)" class="w-full px-4 py-3 rounded-xl bg-emerald-50/40 border border-emerald-200 focus:bg-white focus:ring-2 focus:ring-emerald-400 outline-none text-sm font-bold text-ink" />
+          </div>
+        </div>
+
+        <div class="mt-5 rounded-2xl bg-emerald-50/70 border-l-4 border-emerald-400 px-4 py-3 text-sm text-emerald-900 font-medium">
+          💡 「你不需要先擁有動力。先有下一步。」
+        </div>
+      </article>
+
+      <!-- Q12 誰能幫你？把這頁交給AI -->
+      <article class="bg-gradient-to-br from-emerald-500 via-teal-500 to-sky-500 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+        <div class="flex items-start gap-3.5 mb-4">
+          <span class="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur text-white font-extrabold flex items-center justify-center shrink-0 text-lg">12</span>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-extrabold">誰能幫你？把這頁交給 AI</h3>
+            <p class="text-emerald-50 text-sm sm:text-base mt-1">你負責把真實的人生寫下來，讓 AI 幫你看見那些自己很難看見的盲點與亮點！</p>
+          </div>
+        </div>
+
+        <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-4 sm:p-5 text-sm space-y-1.5 mb-6 border border-white/20">
+          <div class="font-bold text-amber-200">✨ AI 教練將會為你深度解析：</div>
+          <div>1. 反覆出現的核心需求</div>
+          <div>2. 表象背後的核心問題</div>
+          <div>3. 理想生活與現在之間最大的差距</div>
+          <div>4. 拆解 3 個 90 天行動框架（核心目標 ＋ 關鍵動作 ＋ 第一步 ＋ 風險提示）</div>
+          <div>5. 如果只能選一個，AI 最建議先做哪個與原因</div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="switchTab(5); runAiCoach();" class="px-6 py-3.5 rounded-2xl bg-white text-emerald-700 hover:bg-amber-50 font-extrabold shadow-md transition active:scale-95 flex items-center gap-2">
+            ✨ 生成人生地圖 & 啟動 AI 教練解析
+          </button>
+          <button type="button" onclick="switchTab(5)" class="px-5 py-3.5 rounded-2xl bg-white/20 hover:bg-white/30 text-white font-bold transition active:scale-95">
+            🗺️ 先看人生地圖總覽
+          </button>
+        </div>
+      </article>
+
+      <div class="flex justify-start">
+        <button type="button" onclick="switchTab(3)" class="px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 text-slate-600 font-bold border border-slate-200 transition active:scale-95">
+          ← 上一篇
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 第五篇：年度人生地圖 & AI 洞察報告 ==================== -->
+    <section id="section-5" class="tab-section hidden space-y-6 fade-in">
+      <!-- 頂部操作列（列印時隱藏） -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-amber-100 no-print">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-ink flex items-center gap-2">🗺️ 我的新年度人生地圖</h2>
+          <p class="text-sm text-slate-500 mt-0.5">完整彙整你的 12 題梳理成果，可即時呼叫 AI 教練解析或儲存為 PDF 收藏。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="runAiCoach()" id="btn-run-ai" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-bold text-sm shadow-md transition active:scale-95 flex items-center gap-1.5">
+            ✨ 啟動 AI 教練深度解析
+          </button>
+          <button type="button" onclick="copyAiPrompt()" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm transition active:scale-95 flex items-center gap-1.5">
+            📋 一鍵複製 AI 提問詞
+          </button>
+          <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm transition active:scale-95 flex items-center gap-1.5">
+            🖨️ 列印 / 存為 PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- 列印專用標題 -->
+      <div class="hidden print:block text-center pb-4 border-b-2 border-amber-300 mb-6">
+        <h1 class="text-2xl font-extrabold text-ink">☀️ 新年度人生地圖與具體行動計畫</h1>
+        <p class="text-xs text-slate-500 mt-1" id="print-date"></p>
+      </div>
+
+      <!-- 4大核心 KPI 卡片 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 print-break-avoid">
+        <div class="bg-gradient-to-br from-amber-50 to-white rounded-2xl p-5 border border-amber-200/80 shadow-soft">
+          <div class="text-xs font-bold text-amber-700">🛡️ 財務自由月數</div>
+          <div id="map-freedom" class="text-2xl font-extrabold text-amber-600 mt-1">-- 個月</div>
+          <div id="map-surplus" class="text-xs text-slate-500 mt-1">月結餘：-- 元</div>
+        </div>
+        <div class="bg-gradient-to-br from-emerald-50 to-white rounded-2xl p-5 border border-emerald-200/80 shadow-soft">
+          <div class="text-xs font-bold text-emerald-700">🌿 滋養關係比例</div>
+          <div id="map-nourish-rate" class="text-2xl font-extrabold text-emerald-600 mt-1">--%</div>
+          <div id="map-relation-summary" class="text-xs text-slate-500 mt-1">尚無關係紀錄</div>
+        </div>
+        <div class="bg-gradient-to-br from-sky-50 to-white rounded-2xl p-5 border border-sky-200/80 shadow-soft">
+          <div class="text-xs font-bold text-sky-700">🏆 90 天唯一主線</div>
+          <div id="map-main-goal" class="text-sm font-bold text-ink mt-1.5 line-clamp-3">尚未填寫</div>
+        </div>
+        <div class="bg-gradient-to-br from-rose-50 to-white rounded-2xl p-5 border border-rose-200/80 shadow-soft">
+          <div class="text-xs font-bold text-rose-600">👣 今晚極小第一步</div>
+          <div id="map-next-time" class="text-xs font-bold text-rose-500 mt-1">--</div>
+          <div id="map-next-action" class="text-sm font-bold text-ink mt-0.5 line-clamp-2">尚未填寫</div>
+        </div>
+      </div>
+
+      <!-- 中段視覺總覽：時間分配 + 核心卡點與願景 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 print-break-avoid">
+        <!-- 時間圓餅圖 -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-soft border border-amber-100 flex flex-col items-center justify-center">
+          <h3 class="text-base font-bold text-ink self-start mb-3">⏰ 每日時間分配現狀</h3>
+          <div class="w-52 h-52 relative">
+            <canvas id="map-time-chart"></canvas>
+          </div>
+          <div id="map-time-legend" class="mt-4 flex flex-wrap justify-center gap-2 text-xs"></div>
+        </div>
+
+        <!-- 核心卡點 & 5年願景 -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-3xl p-6 shadow-soft border border-amber-100">
+            <h3 class="text-base font-bold text-ink mb-2.5 flex items-center gap-2">🎯 鎖定的核心卡點</h3>
+            <div id="map-core-trouble" class="p-3.5 rounded-2xl bg-rose-50/70 border border-rose-200 text-sm font-bold text-rose-900">
+              尚未於 Q06 鎖定核心主問題
+            </div>
+            <p id="map-trouble-impact" class="text-xs sm:text-sm text-slate-600 mt-2.5"></p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 shadow-soft border border-amber-100">
+            <h3 class="text-base font-bold text-ink mb-2.5 flex items-center gap-2">☀️ 5 年後理想生活縮影 & 差距地圖</h3>
+            <div id="map-gap-tags" class="flex flex-wrap gap-1.5 mb-3"></div>
+            <p id="map-vision-summary" class="text-sm text-slate-700 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI 教練深度洞察報告區 -->
+      <div id="ai-report-container" class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border-2 border-emerald-200/80 print-break-avoid">
+        <div class="flex items-center justify-between gap-3 mb-5">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-sky-400 flex items-center justify-center text-white text-xl shadow-sm">
+              🤖
+            </div>
+            <div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-ink">AI 人生規劃教練・深度洞察報告</h3>
+              <p class="text-xs sm:text-sm text-slate-500">依據你真實填寫的 11 題內容，客製化拆解盲點與 90 天行動藍圖</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 尚未生成狀態 -->
+        <div id="ai-empty-state" class="text-center py-10 px-4 rounded-2xl bg-gradient-to-br from-emerald-50/60 to-amber-50/60 border border-dashed border-emerald-300">
+          <div class="text-4xl mb-3">✨</div>
+          <h4 class="text-base font-bold text-ink">準備好讓 AI 幫你看見盲點了嗎？</h4>
+          <p class="text-sm text-slate-600 mt-1 max-w-md mx-auto">點擊下方按鈕，AI 教練會整合你的財務、關係、時間、困擾與理想，產出專屬的 3 套 90 天行動框架。</p>
+          <button type="button" onclick="runAiCoach()" class="mt-5 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-bold shadow-md transition active:scale-95">
+            ✨ 立即啟動 AI 教練解析
+          </button>
+        </div>
+
+        <!-- 載入中狀態 -->
+        <div id="ai-loading-state" class="hidden text-center py-12 px-4 rounded-2xl bg-emerald-50/50 border border-emerald-100">
+          <div class="inline-block w-10 h-10 border-4 border-emerald-200 border-t-emerald-500 rounded-full animate-spin mb-3"></div>
+          <h4 class="text-base font-bold text-emerald-800">AI 教練正在細細閱讀你的人生故事...</h4>
+          <p class="text-xs sm:text-sm text-emerald-700/80 mt-1">正在分析反覆出現的需求、表象背後的問題，並為你設計 90 天行動框架</p>
+        </div>
+
+        <!-- 報告結果區 -->
+        <div id="ai-result-state" class="hidden space-y-5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast 通知容器 -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- 自訂清空確認視窗 (取代 confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-amber-100 fade-in">
+      <div class="text-3xl mb-2">🧹</div>
+      <h3 class="text-lg font-extrabold text-ink">確定要清空所有內容嗎？</h3>
+      <p class="text-sm text-slate-500 mt-1.5">這將會清除目前已填寫的 12 題資料與 AI 報告，讓你重新開始一張空白的人生地圖。</p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeClearModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+          先保留
+        </button>
+        <button type="button" onclick="confirmClearAll()" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm transition">
+          確定清空
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 狀態與預設資料結構 ====================
+    const STORAGE_KEY = 'new_year_life_map_v1';
+
+    const TIME_ITEMS = [
+      { key: 'sleep', label: '睡眠', emoji: '😴', color: '#818CF8' },
+      { key: 'work', label: '工作', emoji: '💼', color: '#F59E0B' },
+      { key: 'commute', label: '通勤', emoji: '🚌', color: '#94A3B8' },
+      { key: 'phone', label: '手機', emoji: '📱', color: '#FB7185' },
+      { key: 'exercise', label: '運動', emoji: '🏃', color: '#10B981' },
+      { key: 'alone', label: '獨處', emoji: '🍵', color: '#38BDF8' },
+      { key: 'other', label: '其他', emoji: '✨', color: '#FBBF24' },
+    ];
+
+    const GAP_TAGS = ['技能', '關係', '身體', '工作', '錢'];
+
+    function getDefaultState() {
+      return {
+        q1: { income: '', expense: '', savings: '', debt: '' },
+        q2: [
+          { name: '', type: 'nourish' },
+          { name: '', type: 'nourish' },
+          { name: '', type: 'unclear' },
+          { name: '', type: 'drain' },
+          { name: '', type: 'nourish' },
+        ],
+        q3: { sleep: 7, work: 8.5, commute: 1, phone: 3, exercise: 0.5, alone: 1, other: 3 },
+        q4: ['', '', ''],
+        q5: [
+          { tried: '', result: '', useless: '' },
+          { tried: '', result: '', useless: '' },
+          { tried: '', result: '', useless: '' },
+        ],
+        q6: { mainIndex: 0, impact: '' },
+        q7: { wake: '', morning: '', home: '', evening: '', sleep: '' },
+        q8: {
+          people: [
+            { name: '', why: '' },
+            { name: '', why: '' },
+            { name: '', why: '' },
+            { name: '', why: '' },
+            { name: '', why: '' },
+          ],
+          reflection: ''
+        },
+        q9: { tags: [], now: '', future: '', gap: '' },
+        q10: { main: '', downgrade: '' },
+        q11: { time: '', action: '' },
+        aiReport: null
+      };
+    }
+
+    let state = loadState();
+    let currentTab = 1;
+    let q3ChartInstance = null;
+    let mapChartInstance = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...getDefaultState(), ...parsed };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const badge = document.getElementById('save-status');
+        if (badge) {
+          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> 💾 已自動存檔';
+        }
+        updateProgress();
+      } catch (e) {
+        console.error('存檔失敗', e);
+      }
+    }
+
+    // ==================== 通用路徑更新 ====================
+    function updateField(path, value) {
+      const keys = path.split('.');
+      let obj = state;
+      for (let i = 0; i < keys.length - 1; i++) {
+        obj = obj[keys[i]];
+      }
+      obj[keys[keys.length - 1]] = value;
+      saveState();
+
+      if (path.startsWith('q1.')) {
+        renderQ1Calculations();
+      }
+    }
+
+    // ==================== 篇章切換 ====================
+    function switchTab(tabNum) {
+      currentTab = tabNum;
+      document.querySelectorAll('.tab-section').forEach((sec, idx) => {
+        if (idx + 1 === tabNum) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isTarget = Number(btn.dataset.tab) === tabNum;
+        if (isTarget) {
+          btn.className = 'tab-btn px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-1.5 bg-gradient-to-r from-amber-400 to-amber-500 text-white shadow-md';
+        } else {
+          btn.className = 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 bg-white/80 hover:bg-amber-50 text-slate-600 border border-amber-100';
+        }
+      });
+
+      if (tabNum === 1) {
+        setTimeout(() => renderQ3Chart(), 50);
+      } else if (tabNum === 2) {
+        renderQ5AndQ6();
+      } else if (tabNum === 5) {
+        renderOverviewMap();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== Q01 財務計算 ====================
+    function renderQ1Calculations() {
+      const income = parseFloat(state.q1.income) || 0;
+      const expense = parseFloat(state.q1.expense) || 0;
+      const savings = parseFloat(state.q1.savings) || 0;
+
+      const freedomEl = document.getElementById('q1-freedom-months');
+      const freedomTipEl = document.getElementById('q1-freedom-tip');
+      const surplusEl = document.getElementById('q1-monthly-surplus');
+      const surplusTipEl = document.getElementById('q1-surplus-tip');
+
+      if (expense > 0) {
+        const months = (savings / expense).toFixed(1);
+        freedomEl.textContent = months;
+        if (months >= 12) {
+          freedomTipEl.textContent = '🌟 太棒了！你擁有超過一年的底氣，能從容選擇自己喜歡的路。';
+        } else if (months >= 6) {
+          freedomTipEl.textContent = '🌿 很穩健的安全墊！這份底氣足以支撐你安心規劃下一步。';
+        } else if (months >= 3) {
+          freedomTipEl.textContent = '🌤️ 已有基礎緩衝，新年度可以溫和地把目標往 6 個月邁進。';
+        } else {
+          freedomTipEl.textContent = '🌱 看見數字就是改變的開始！先建立小小自動儲蓄，安全感會慢慢長大。';
+        }
+      } else {
+        freedomEl.textContent = '--';
+        freedomTipEl.textContent = '輸入存款與每月支出，看見你的底氣數字。';
+      }
+
+      if (income > 0 || expense > 0) {
+        const surplus = income - expense;
+        surplusEl.textContent = (surplus >= 0 ? '+' : '') + surplus.toLocaleString();
+        surplusEl.className = surplus >= 0
+          ? 'text-3xl sm:text-4xl font-extrabold text-emerald-600'
+          : 'text-3xl sm:text-4xl font-extrabold text-rose-500';
+        surplusTipEl.textContent = surplus >= 0
+          ? '✨ 每月都有正向現金流，正在穩穩累積未來的自由！'
+          : '💡 目前支出略高於收入，新年度可以一起檢視哪些花費能微調。';
+      } else {
+        surplusEl.textContent = '--';
+        surplusTipEl.textContent = '每個月留給未來自己的能量儲備。';
+      }
+    }
+
+    // ==================== Q02 關係現狀 ====================
+    function renderQ2() {
+      const container = document.getElementById('q2-relation-list');
+      container.innerHTML = '';
+
+      state.q2.forEach((person, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex flex-col sm:flex-row sm:items-center gap-2.5 p-3 rounded-2xl bg-amber-50/30 border border-amber-100/80';
+
+        row.innerHTML = `
+          <div class="flex items-center gap-2 flex-1">
+            <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+            <input type="text" value="${escapeHtml(person.name)}" placeholder="稱呼或名字（例如：媽媽、好朋友阿明、主管）"
+              oninput="updateRelationName(${idx}, this.value)"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 focus:ring-2 focus:ring-emerald-400 outline-none text-sm font-medium text-ink" />
+          </div>
+          <div class="flex items-center justify-between sm:justify-end gap-1.5 flex-wrap">
+            <button type="button" onclick="updateRelationType(${idx}, 'nourish')"
+              class="px-3 py-1.5 rounded-full text-xs font-bold transition ${person.type === 'nourish' ? 'bg-emerald-500 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50'}">
+              🌿 滋養我
+            </button>
+            <button type="button" onclick="updateRelationType(${idx}, 'drain')"
+              class="px-3 py-1.5 rounded-full text-xs font-bold transition ${person.type === 'drain' ? 'bg-rose-500 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-rose-50'}">
+              ⚡ 消耗我
+            </button>
+            <button type="button" onclick="updateRelationType(${idx}, 'unclear')"
+              class="px-3 py-1.5 rounded-full text-xs font-bold transition ${person.type === 'unclear' ? 'bg-slate-600 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'}">
+              🌫️ 說不清
+            </button>
+            ${state.q2.length > 1 ? `<button type="button" onclick="removeRelationRow(${idx})" title="移除" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 transition">✕</button>` : ''}
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      const addBtn = document.getElementById('btn-add-relation');
+      addBtn.disabled = state.q2.length >= 10;
+      addBtn.classList.toggle('opacity-50', state.q2.length >= 10);
+
+      updateQ2Stats();
+    }
+
+    function updateRelationName(idx, val) {
+      state.q2[idx].name = val;
+      saveState();
+      updateQ2Stats();
+    }
+
+    function updateRelationType(idx, type) {
+      state.q2[idx].type = type;
+      saveState();
+      renderQ2();
+    }
+
+    function addRelationRow() {
+      if (state.q2.length >= 10) return;
+      state.q2.push({ name: '', type: 'nourish' });
+      saveState();
+      renderQ2();
+    }
+
+    function removeRelationRow(idx) {
+      if (state.q2.length <= 1) return;
+      state.q2.splice(idx, 1);
+      saveState();
+      renderQ2();
+    }
+
+    function updateQ2Stats() {
+      const filled = state.q2.filter(p => p.name.trim() !== '');
+      const list = filled.length > 0 ? filled : state.q2;
+      const nourish = list.filter(p => p.type === 'nourish').length;
+      const drain = list.filter(p => p.type === 'drain').length;
+      const unclear = list.filter(p => p.type === 'unclear').length;
+      const total = list.length || 1;
+
+      document.getElementById('q2-stats-text').innerHTML = `
+        <span class="text-emerald-600">🌿 滋養我：${nourish} 人</span>
+        <span class="text-rose-500">⚡ 消耗我：${drain} 人</span>
+        <span class="text-slate-500">🌫️ 說不清：${unclear} 人</span>
+      `;
+      document.getElementById('q2-bar-nourish').style.width = `${(nourish / total) * 100}%`;
+      document.getElementById('q2-bar-drain').style.width = `${(drain / total) * 100}%`;
+      document.getElementById('q2-bar-unclear').style.width = `${(unclear / total) * 100}%`;
+    }
+
+    // ==================== Q03 時間現狀 ====================
+    function renderQ3Sliders() {
+      const container = document.getElementById('q3-sliders-container');
+      container.innerHTML = '';
+
+      TIME_ITEMS.forEach(item => {
+        const val = state.q3[item.key] ?? 0;
+        const div = document.createElement('div');
+        div.className = 'flex items-center gap-3 bg-slate-50/70 px-3.5 py-2.5 rounded-2xl border border-slate-100';
+        div.innerHTML = `
+          <div class="w-20 text-sm font-bold text-ink flex items-center gap-1.5 shrink-0">
+            <span>${item.emoji}</span> ${item.label}
+          </div>
+          <input type="range" min="0" max="16" step="0.5" value="${val}"
+            oninput="updateTimeVal('${item.key}', this.value, this.nextElementSibling)"
+            class="flex-1" />
+          <div class="flex items-center gap-1 shrink-0">
+            <input type="number" min="0" max="24" step="0.5" value="${val}"
+              oninput="updateTimeVal('${item.key}', this.value, this.parentElement.previousElementSibling)"
+              class="w-16 px-2 py-1 rounded-lg bg-white border border-slate-200 text-center text-sm font-bold text-ink outline-none focus:ring-2 focus:ring-amber-400" />
+            <span class="text-xs text-slate-500">時</span>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      renderQ3Chart();
+    }
+
+    function updateTimeVal(key, val, siblingInput) {
+      const num = Math.max(0, Math.min(24, parseFloat(val) || 0));
+      state.q3[key] = num;
+      if (siblingInput) {
+        if (siblingInput.tagName === 'INPUT') {
+          siblingInput.value = num;
+        } else {
+          const innerNum = siblingInput.querySelector('input');
+          if (innerNum) innerNum.value = num;
+        }
+      }
+      saveState();
+      renderQ3Chart();
+    }
+
+    function renderQ3Chart() {
+      const total = TIME_ITEMS.reduce((acc, item) => acc + (parseFloat(state.q3[item.key]) || 0), 0);
+      document.getElementById('q3-total-hours').textContent = total.toFixed(1);
+
+      const alertEl = document.getElementById('q3-hour-alert');
+      if (Math.abs(total - 24) < 0.01) {
+        alertEl.className = 'mt-4 text-center text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl bg-emerald-100 text-emerald-800';
+        alertEl.textContent = '✨ 剛好 24 小時！時間分配一目了然';
+      } else if (total > 24) {
+        alertEl.className = 'mt-4 text-center text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl bg-rose-100 text-rose-700';
+        alertEl.textContent = `💡 目前超出 ${(total - 24).toFixed(1)} 小時囉，可以微調成一天 24 小時`;
+      } else {
+        alertEl.className = 'mt-4 text-center text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl bg-amber-100 text-amber-800';
+        alertEl.textContent = `🌤️ 還有 ${(24 - total).toFixed(1)} 小時未分配，看看它們溜去哪裡了？`;
+      }
+
+      const ctx = document.getElementById('q3-chart');
+      if (!ctx) return;
+
+      const dataVals = TIME_ITEMS.map(i => state.q3[i.key] || 0);
+      const colors = TIME_ITEMS.map(i => i.color);
+      const labels = TIME_ITEMS.map(i => `${i.emoji} ${i.label}`);
+
+      if (q3ChartInstance) {
+        q3ChartInstance.data.datasets[0].data = dataVals;
+        q3ChartInstance.update();
+      } else {
+        q3ChartInstance = new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels,
+            datasets: [{
+              data: dataVals,
+              backgroundColor: colors,
+              borderWidth: 2,
+              borderColor: '#FFFFFF',
+              hoverOffset: 6
+            }]
+          },
+          options: {
+            cutout: '66%',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (c) => ` ${c.label}: ${c.raw} 小時`
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // ==================== Q04, Q05, Q06 困擾連動 ====================
+    function updateTrouble(idx, val) {
+      state.q4[idx] = val;
+      saveState();
+      renderQ5AndQ6();
+    }
+
+    function renderQ5AndQ6() {
+      const q5Container = document.getElementById('q5-efforts-container');
+      q5Container.innerHTML = '';
+
+      state.q4.forEach((trouble, idx) => {
+        const title = trouble.trim() || `（尚未在 Q04 填寫困擾 ${idx + 1}）`;
+        const eff = state.q5[idx];
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl bg-amber-50/30 border border-amber-100 p-4 sm:p-5';
+        card.innerHTML = `
+          <div class="text-sm font-bold text-ink mb-3 flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-200/80 text-amber-900 text-xs">困擾 ${idx + 1}</span>
+            <span class="truncate">${escapeHtml(title)}</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-500 mb-1">1. 我做過什麼</label>
+              <input type="text" value="${escapeHtml(eff.tried)}" placeholder="曾經嘗試過的方法..."
+                oninput="updateEffort(${idx}, 'tried', this.value)"
+                class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 mb-1">2. 結果怎樣</label>
+              <input type="text" value="${escapeHtml(eff.result)}" placeholder="實際發生的效果..."
+                oninput="updateEffort(${idx}, 'result', this.value)"
+                class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 mb-1">3. 哪裡沒用</label>
+              <input type="text" value="${escapeHtml(eff.useless)}" placeholder="卡關或白費力氣的地方..."
+                oninput="updateEffort(${idx}, 'useless', this.value)"
+                class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+            </div>
+          </div>
+        `;
+        q5Container.appendChild(card);
+      });
+
+      const q6Container = document.getElementById('q6-selector-container');
+      q6Container.innerHTML = '';
+      state.q4.forEach((trouble, idx) => {
+        const isMain = state.q6.mainIndex === idx;
+        const title = trouble.trim() || `困擾 ${idx + 1}（尚未填寫）`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectMainTrouble(idx);
+        btn.className = isMain
+          ? 'text-left p-4 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-400 shadow-sm transition'
+          : 'text-left p-4 rounded-2xl bg-slate-50/80 hover:bg-amber-50/40 border border-slate-200 transition';
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${isMain ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-600'}">
+              ${isMain ? '🎯 核心主問題' : '🔗 連帶影響問題'}
+            </span>
+          </div>
+          <p class="text-sm font-bold text-ink line-clamp-3">${escapeHtml(title)}</p>
+        `;
+        q6Container.appendChild(btn);
+      });
+    }
+
+    function updateEffort(idx, field, val) {
+      state.q5[idx][field] = val;
+      saveState();
+    }
+
+    function selectMainTrouble(idx) {
+      state.q6.mainIndex = idx;
+      saveState();
+      renderQ5AndQ6();
+    }
+
+    // ==================== Q08 & Q09 渲染 ====================
+    function renderQ8People() {
+      const grid = document.getElementById('q8-people-grid');
+      grid.innerHTML = '';
+      state.q8.people.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl bg-amber-50/40 border border-amber-100 p-3.5 space-y-2';
+        card.innerHTML = `
+          <div class="text-xs font-extrabold text-amber-700">💛 重要的人 ${idx + 1}</div>
+          <input type="text" value="${escapeHtml(p.name)}" placeholder="名字 / 稱呼"
+            oninput="updateQ8Person(${idx}, 'name', this.value)"
+            class="w-full px-3 py-1.5 rounded-xl bg-white border border-amber-200/80 text-sm font-bold text-ink outline-none focus:ring-2 focus:ring-amber-400" />
+          <textarea rows="2" placeholder="為什麼還在那裡？你們的關係？"
+            oninput="updateQ8Person(${idx}, 'why', this.value)"
+            class="w-full px-3 py-1.5 rounded-xl bg-white border border-amber-200/80 text-xs text-ink outline-none focus:ring-2 focus:ring-amber-400 resize-none">${escapeHtml(p.why)}</textarea>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function updateQ8Person(idx, field, val) {
+      state.q8.people[idx][field] = val;
+      saveState();
+    }
+
+    function renderQ9Tags() {
+      const container = document.getElementById('q9-tags-container');
+      container.innerHTML = '';
+      GAP_TAGS.forEach(tag => {
+        const active = state.q9.tags.includes(tag);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => toggleGapTag(tag);
+        btn.className = active
+          ? 'px-4 py-2 rounded-full text-sm font-bold bg-emerald-500 text-white shadow-sm transition active:scale-95'
+          : 'px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 hover:bg-emerald-50 text-slate-600 transition active:scale-95';
+        btn.textContent = (active ? '✓ ' : '+ ') + tag;
+        container.appendChild(btn);
+      });
+    }
+
+    function toggleGapTag(tag) {
+      const idx = state.q9.tags.indexOf(tag);
+      if (idx >= 0) state.q9.tags.splice(idx, 1);
+      else state.q9.tags.push(tag);
+      saveState();
+      renderQ9Tags();
+    }
+
+    // ==================== Q11 範例套用 ====================
+    function applyStepExample(time, action) {
+      state.q11.time = time;
+      state.q11.action = action;
+      document.getElementById('q11-time').value = time;
+      document.getElementById('q11-action').value = action;
+      saveState();
+      showToast('✨ 已套用行動靈感，你可以隨時改成自己的版本！');
+    }
+
+    // ==================== 第五篇：人生地圖總覽渲染 ====================
+    function renderOverviewMap() {
+      document.getElementById('print-date').textContent = `產出日期：${new Date().toLocaleDateString('zh-TW')}`;
+
+      // KPI 1: 財務
+      const income = parseFloat(state.q1.income) || 0;
+      const expense = parseFloat(state.q1.expense) || 0;
+      const savings = parseFloat(state.q1.savings) || 0;
+      document.getElementById('map-freedom').textContent = expense > 0 ? `${(savings / expense).toFixed(1)} 個月` : '-- 個月';
+      document.getElementById('map-surplus').textContent = (income || expense) ? `月結餘：${(income - expense >= 0 ? '+' : '')}${(income - expense).toLocaleString()} 元` : '尚未填寫財務數據';
+
+      // KPI 2: 關係
+      const filledRel = state.q2.filter(p => p.name.trim() !== '');
+      if (filledRel.length > 0) {
+        const nCount = filledRel.filter(p => p.type === 'nourish').length;
+        const dCount = filledRel.filter(p => p.type === 'drain').length;
+        document.getElementById('map-nourish-rate').textContent = `${Math.round((nCount / filledRel.length) * 100)}%`;
+        document.getElementById('map-relation-summary').textContent = `共 ${filledRel.length} 人（滋養 ${nCount}・消耗 ${dCount}）`;
+      } else {
+        document.getElementById('map-nourish-rate').textContent = '--%';
+        document.getElementById('map-relation-summary').textContent = '尚未填寫重要關係';
+      }
+
+      // KPI 3 & 4: 90天主線 & 第一步
+      document.getElementById('map-main-goal').textContent = state.q10.main.trim() || '尚未填寫 90 天唯一主線';
+      document.getElementById('map-next-time').textContent = state.q11.time.trim() || '尚未設定時間';
+      document.getElementById('map-next-action').textContent = state.q11.action.trim() || '尚未填寫極小下一步';
+
+      // 核心卡點
+      const mainTrouble = state.q4[state.q6.mainIndex]?.trim();
+      document.getElementById('map-core-trouble').textContent = mainTrouble || '尚未於 Q04 / Q06 鎖定核心主問題';
+      document.getElementById('map-trouble-impact').textContent = state.q6.impact.trim()
+        ? `解決後的正向連鎖效應：${state.q6.impact.trim()}`
+        : '';
+
+      // 5年願景 & 差距標籤
+      const tagBox = document.getElementById('map-gap-tags');
+      tagBox.innerHTML = state.q9.tags.length > 0
+        ? state.q9.tags.map(t => `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">差距：${t}</span>`).join('')
+        : '<span class="text-xs text-slate-400">尚未勾選差距來源</span>';
+
+      const visionParts = [state.q7.wake, state.q7.morning, state.q7.evening].filter(Boolean);
+      document.getElementById('map-vision-summary').textContent = visionParts.length > 0
+        ? visionParts.join('；')
+        : '尚未填寫 5 年後理想的一天，歡迎回到「☀️ 理想生活篇」描繪你的畫面。';
+
+      // 時間圓餅圖
+      const ctx = document.getElementById('map-time-chart');
+      const dataVals = TIME_ITEMS.map(i => state.q3[i.key] || 0);
+      if (mapChartInstance) {
+        mapChartInstance.data.datasets[0].data = dataVals;
+        mapChartInstance.update();
+      } else if (ctx) {
+        mapChartInstance = new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: TIME_ITEMS.map(i => `${i.emoji} ${i.label}`),
+            datasets: [{
+              data: dataVals,
+              backgroundColor: TIME_ITEMS.map(i => i.color),
+              borderWidth: 2,
+              borderColor: '#FFFFFF'
+            }]
+          },
+          options: {
+            cutout: '60%',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } }
+          }
+        });
+      }
+
+      document.getElementById('map-time-legend').innerHTML = TIME_ITEMS.map(i => `
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-50 border border-slate-200 text-slate-700 font-medium">
+          <span class="w-2 h-2 rounded-full" style="background:${i.color}"></span>
+          ${i.label} ${state.q3[i.key] || 0}h
+        </span>
+      `).join('');
+
+      // 若已有 AI 報告則渲染
+      if (state.aiReport) {
+        renderAiReport(state.aiReport);
+      }
+    }
+
+    // ==================== 組合完整 AI 提問詞 ====================
+    function buildFullPromptText() {
+      const expense = parseFloat(state.q1.expense) || 0;
+      const savings = parseFloat(state.q1.savings) || 0;
+      const freedom = expense > 0 ? (savings / expense).toFixed(1) + ' 個月' : '未填寫';
+
+      const relText = state.q2
+        .filter(p => p.name.trim())
+        .map(p => `${p.name}（${p.type === 'nourish' ? '滋養我' : p.type === 'drain' ? '消耗我' : '說不清'}）`)
+        .join('、') || '未填寫';
+
+      const timeText = TIME_ITEMS.map(i => `${i.label} ${state.q3[i.key] || 0}小時`).join('、');
+
+      const troublesText = state.q4.map((t, i) => {
+        const eff = state.q5[i];
+        const tag = state.q6.mainIndex === i ? '【核心主問題】' : '【連帶問題】';
+        return `${i + 1}. ${tag} ${t || '未填寫'}\n   - 做過的努力：${eff.tried || '無'}\n   - 結果：${eff.result || '無'}\n   - 哪裡沒用：${eff.useless || '無'}`;
+      }).join('\n');
+
+      const people5yr = state.q8.people
+        .filter(p => p.name.trim())
+        .map(p => `${p.name}（${p.why || '未說明'}）`)
+        .join('、') || '未填寫';
+
+      return `以下是我花時間梳理的「新年度人生規劃 12 題」真實內容，請你擔任溫暖、敏銳且具策略思維的人生規劃教練，幫我深度解析：
+
+【一、現狀盤點】
+- 財務現狀：月收入 ${state.q1.income || '未填'}、月支出 ${state.q1.expense || '未填'}、存款 ${state.q1.savings || '未填'}、負債 ${state.q1.debt || '未填'}（自由月數：${freedom}）
+- 關係能量：${relText}
+- 每日時間分配：${timeText}
+
+【二、困擾梳理】
+${troublesText}
+- 解決主問題後的連鎖影響：${state.q6.impact || '未填寫'}
+
+【三、理想生活（5年後）】
+- 早晨醒來：${state.q7.wake || '未填寫'}
+- 上午工作：${state.q7.morning || '未填寫'}
+- 下班回家：${state.q7.home || '未填寫'}
+- 晚上放鬆：${state.q7.evening || '未填寫'}
+- 睡前狀態：${state.q7.sleep || '未填寫'}
+- 身邊重要的 5 個人：${people5yr}
+- 關係覺察（誰沒出現/位置變化）：${state.q8.reflection || '未填寫'}
+- 差距來源：${state.q9.tags.join('、') || '未勾選'}
+- 現在在做：${state.q9.now || '未填寫'}
+- 5年後在做：${state.q9.future || '未填寫'}
+- 具體差距：${state.q9.gap || '未填寫'}
+
+【四、90天行動框架】
+- 接下來 90 天最重要的 1 件事：${state.q10.main || '未填寫'}
+- 先降級的事情：${state.q10.downgrade || '未填寫'}
+- 極小下一步：${state.q11.time || '未填時間'} → ${state.q11.action || '未填行動'}
+
+請幫我找出：
+1. 反覆出現的核心需求
+2. 表象背後的核心問題
+3. 理想生活與現在之間最大的差距
+4. 再拆解 3 個 90 天行動框架（每個皆須包含：核心目標 + 關鍵動作 + 第一步 + 風險提示）
+5. 如果只能選一個，你最建議我先做哪個？為什麼？`;
+    }
+
+    // ==================== 呼叫 Gemini API 進行深度解析 ====================
+    async function runAiCoach() {
+      const emptyEl = document.getElementById('ai-empty-state');
+      const loadingEl = document.getElementById('ai-loading-state');
+      const resultEl = document.getElementById('ai-result-state');
+      const btn = document.getElementById('btn-run-ai');
+
+      emptyEl.classList.add('hidden');
+      resultEl.classList.add('hidden');
+      loadingEl.classList.remove('hidden');
+      if (btn) btn.disabled = true;
+
+      const userPrompt = buildFullPromptText();
+      const systemPrompt = "你是一位溫暖、充滿生命活力且洞察力極強的人生規劃與職涯教練，使用繁體中文（台灣慣用語）。請根據使用者的12題人生梳理內容，給予具體、正向、不說教且一針見血的深度分析與90天行動建議。";
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userPrompt }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              coreNeeds: { type: "STRING", description: "1. 反覆出現的核心需求（具體溫柔地指出使用者內心最渴望的價值與狀態）" },
+              rootProblem: { type: "STRING", description: "2. 表象背後的核心問題（點出真正造成內耗或卡關的底層原因）" },
+              biggestGap: { type: "STRING", description: "3. 理想生活與現在之間最大的差距" },
+              frameworks: {
+                type: "ARRAY",
+                description: "4. 拆解 3 個 90 天行動框架",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    title: { type: "STRING", description: "框架名稱" },
+                    coreGoal: { type: "STRING", description: "核心目標" },
+                    keyActions: { type: "STRING", description: "關鍵動作" },
+                    firstStep: { type: "STRING", description: "第一步（小到今晚或明天就能做）" },
+                    riskTip: { type: "STRING", description: "風險提示與溫柔防呆建議" }
+                  },
+                  required: ["title", "coreGoal", "keyActions", "firstStep", "riskTip"]
+                }
+              },
+              bestRecommendation: {
+                type: "OBJECT",
+                description: "5. 如果只能選一個，AI 最建議先做哪個與原因",
+                properties: {
+                  chosenTitle: { type: "STRING", description: "最建議先做的框架名稱" },
+                  reason: { type: "STRING", description: "為什麼優先推薦這個，以及給使用者的溫暖鼓勵" }
+                },
+                required: ["chosenTitle", "reason"]
+              }
+            },
+            required: ["coreNeeds", "rootProblem", "biggestGap", "frameworks", "bestRecommendation"]
+          }
+        }
+      };
+
+      const delays = [1000, 2000, 4000, 8000];
+      let successData = null;
+
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const result = await response.json();
+          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) {
+            successData = JSON.parse(text);
+            break;
+          }
+          throw new Error('Empty response');
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise(r => setTimeout(r, delays[attempt]));
+          } else {
+            loadingEl.classList.add('hidden');
+            emptyEl.classList.remove('hidden');
+            if (btn) btn.disabled = false;
+            showToast('⚠️ 目前無法連線至 AI 教練，你可以先使用「📋 一鍵複製 AI 提問詞」貼到其他 AI 使用！');
+            return;
+          }
+        }
+      }
+
+      if (btn) btn.disabled = false;
+      loadingEl.classList.add('hidden');
+
+      if (successData) {
+        state.aiReport = successData;
+        saveState();
+        renderAiReport(successData);
+        showToast('✨ AI 教練已完成你的專屬人生地圖解析！');
+      }
+    }
+
+    function renderAiReport(report) {
+      document.getElementById('ai-empty-state').classList.add('hidden');
+      document.getElementById('ai-loading-state').classList.add('hidden');
+      const container = document.getElementById('ai-result-state');
+      container.classList.remove('hidden');
+
+      const frameworksHtml = (report.frameworks || []).map((fw, idx) => `
+        <div class="rounded-2xl bg-white border border-emerald-200/80 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold mb-2">
+              框架 ${idx + 1}
+            </div>
+            <h5 class="text-base font-extrabold text-ink mb-3">${escapeHtml(fw.title)}</h5>
+            <div class="space-y-2.5 text-sm">
+              <div><span class="font-bold text-amber-700">🎯 核心目標：</span><span class="text-slate-700">${escapeHtml(fw.coreGoal)}</span></div>
+              <div><span class="font-bold text-emerald-700">⚡ 關鍵動作：</span><span class="text-slate-700">${escapeHtml(fw.keyActions)}</span></div>
+              <div><span class="font-bold text-sky-700">👣 第一步：</span><span class="text-slate-700">${escapeHtml(fw.firstStep)}</span></div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-rose-700 bg-rose-50/60 p-2.5 rounded-xl">
+            <span class="font-bold">🛡️ 風險提示：</span>${escapeHtml(fw.riskTip)}
+          </div>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-amber-50/70 border border-amber-200/80 p-5">
+            <h4 class="text-sm font-extrabold text-amber-800 mb-2">💛 1. 反覆出現的核心需求</h4>
+            <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(report.coreNeeds)}</p>
+          </div>
+          <div class="rounded-2xl bg-rose-50/70 border border-rose-200/80 p-5">
+            <h4 class="text-sm font-extrabold text-rose-800 mb-2">🔍 2. 表象背後的核心問題</h4>
+            <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(report.rootProblem)}</p>
+          </div>
+          <div class="rounded-2xl bg-sky-50/70 border border-sky-200/80 p-5">
+            <h4 class="text-sm font-extrabold text-sky-800 mb-2">🗺️ 3. 理想與現在的最大差距</h4>
+            <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(report.biggestGap)}</p>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-base font-extrabold text-ink mb-3 flex items-center gap-2">🚀 4. 為你拆解的 3 個 90 天行動框架</h4>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${frameworksHtml}
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-r from-amber-100/90 via-yellow-50 to-emerald-100/80 border-2 border-amber-300 p-5 sm:p-6">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-extrabold mb-2">
+            🌟 5. AI 教練最推薦的唯一優先起點
+          </div>
+          <h4 class="text-lg font-extrabold text-ink">${escapeHtml(report.bestRecommendation?.chosenTitle || '')}</h4>
+          <p class="text-sm sm:text-base text-slate-700 mt-2 leading-relaxed">${escapeHtml(report.bestRecommendation?.reason || '')}</p>
+        </div>
+      `;
+    }
+
+    // ==================== 一鍵複製 AI 提問詞 ====================
+    function copyAiPrompt() {
+      const text = buildFullPromptText();
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('📋 已複製完整 AI 提問詞！可直接貼到任何 AI 對話框。');
+      } catch (e) {
+        showToast('複製失敗，請手動選取內容。');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // ==================== 進度條計算 ====================
+    function updateProgress() {
+      let score = 0;
+      const total = 11;
+      if (state.q1.income || state.q1.expense || state.q1.savings) score++;
+      if (state.q2.some(p => p.name.trim())) score++;
+      const tSum = TIME_ITEMS.reduce((a, i) => a + (parseFloat(state.q3[i.key]) || 0), 0);
+      if (tSum > 0) score++;
+      if (state.q4.some(t => t.trim())) score++;
+      if (state.q5.some(e => e.tried.trim() || e.result.trim())) score++;
+      if (state.q6.impact.trim()) score++;
+      if (state.q7.wake.trim() || state.q7.morning.trim()) score++;
+      if (state.q8.people.some(p => p.name.trim())) score++;
+      if (state.q9.tags.length > 0 || state.q9.gap.trim()) score++;
+      if (state.q10.main.trim()) score++;
+      if (state.q11.action.trim()) score++;
+
+      const pct = Math.round((score / total) * 100);
+      document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+      document.getElementById('overall-progress-text').textContent = `完成度 ${pct}%`;
+    }
+
+    // ==================== 載入範例資料 ====================
+    function loadSampleData() {
+      state = {
+        q1: { income: '62000', expense: '38000', savings: '320000', debt: '0' },
+        q2: [
+          { name: '伴侶小宇', type: 'nourish' },
+          { name: '大學死黨怡君', type: 'nourish' },
+          { name: '媽媽', type: 'nourish' },
+          { name: '部門主管', type: 'drain' },
+          { name: '社群讀書會夥伴', type: 'nourish' },
+          { name: '愛抱怨的同事', type: 'drain' },
+        ],
+        q3: { sleep: 7, work: 9.5, commute: 1.5, phone: 3, exercise: 0.5, alone: 0.5, other: 2 },
+        q4: [
+          '我每天想到進公司開會就很煩，覺得自己都在做重複的雜事，但又不知道轉職能去哪裡。',
+          '下班回到家已經 8 點半，太累了只想癱在沙發滑手機，結果越來越晚睡、體力變差。',
+          '存錢速度比想像中慢，每個月好像沒買什麼大東西，但月底結餘總是不如預期。'
+        ],
+        q5: [
+          { tried: '打開求職網滑職缺', result: '越看越焦慮，覺得自己條件不夠就關掉了', useless: '沒有先整理作品集和自己的優勢，盲目看職缺只會自我懷疑' },
+          { tried: '買了健身房會籍', result: '前兩週有去，後來加班就幾乎沒去', useless: '下班後意志力已耗盡，安排太高強度的運動很難持續' },
+          { tried: '下載記帳 App', result: '記了 10 天就忘記補記', useless: '每天手動記帳太繁瑣，沒有先做好自動化儲蓄' }
+        ],
+        q6: {
+          mainIndex: 0,
+          impact: '如果我開始有系統地整理職涯方向與作品集，每天就會覺得自己在往目標前進，下班不會因為無力感而報復性滑手機熬夜，心態穩了之後，作息和花錢的情緒性消費也會跟著變輕。'
+        },
+        q7: {
+          wake: '早上 7:30 自然醒，不用被尖銳鬧鐘嚇醒，和小宇一起在陽台喝杯手沖咖啡。',
+          morning: '9:00 在採光很好的書房或喜歡的咖啡廳，專注做自己擅長的產品企劃與內容創作。',
+          home: '下午 5:30 準時收工，去河濱公園快走或做 40 分鐘瑜珈。',
+          evening: '自己煮一頓簡單健康的晚餐，看半小時書、和朋友輕鬆聊天。',
+          sleep: '晚上 11:00 放下手機，心裡很踏實平靜地入睡。'
+        },
+        q8: {
+          people: [
+            { name: '小宇', why: '彼此支持成長的伴侶，一起打造溫暖的小家' },
+            { name: '媽媽', why: '希望有更多餘裕帶她去旅行、好好吃頓飯' },
+            { name: '怡君', why: '能說真話、互相打氣一輩子的好朋友' },
+            { name: '職涯導師 Amber', why: '在專業上給我啟發與視野的前輩' },
+            { name: '自律的自己', why: '更信任自己、不再過度內耗的自己' }
+          ],
+          reflection: '現在讓我很內耗的職場同事完全沒有出現在 5 年後的畫面裡，提醒我不需要把情緒浪費在短暫的過客身上。'
+        },
+        q9: {
+          tags: ['技能', '工作', '身體', '錢'],
+          now: '把大部分時間花在被動處理公司雜事，下班用滑手機逃避疲憊，沒有固定累積可帶著走的個人作品。',
+          future: '擁有能自由選擇混合辦公的專業能力、穩定的運動習慣，以及超過 12 個月的財務自由底氣。',
+          gap: '核心差距在於「把下班後零碎的焦慮時間，轉換成每週固定 3 小時累積轉職作品與體能」。'
+        },
+        q10: {
+          main: '在接下來 90 天內，完成一份讓自己驕傲的跨領域作品集與新版履歷，並實際投遞且完成 3 場理想職位的面試。',
+          downgrade: '先暫緩考多益金色證書、減少週末不熟的社交聚餐。'
+        },
+        q11: {
+          time: '今晚 9:00',
+          action: '打開電腦建立一個「2026新起點作品集」資料夾，並寫下過去做過最有成就感的 3 個專案標題。'
+        },
+        aiReport: null
+      };
+
+      saveState();
+      syncInputsFromState();
+      renderQ1Calculations();
+      renderQ2();
+      renderQ3Sliders();
+      renderQ5AndQ6();
+      renderQ8People();
+      renderQ9Tags();
+      if (currentTab === 5) renderOverviewMap();
+      showToast('✨ 已載入完整範例資料！你可以自由瀏覽或直接體驗 AI 教練解析。');
+    }
+
+    // ==================== 清空重填視窗 ====================
+    function openClearModal() {
+      const m = document.getElementById('confirm-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeClearModal() {
+      const m = document.getElementById('confirm-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    function confirmClearAll() {
+      state = getDefaultState();
+      saveState();
+      syncInputsFromState();
+      renderQ1Calculations();
+      renderQ2();
+      renderQ3Sliders();
+      renderQ5AndQ6();
+      renderQ8People();
+      renderQ9Tags();
+      document.getElementById('ai-result-state').classList.add('hidden');
+      document.getElementById('ai-empty-state').classList.remove('hidden');
+      if (currentTab === 5) renderOverviewMap();
+      closeClearModal();
+      showToast('🧹 已清空所有內容，迎接嶄新的開始！');
+    }
+
+    // ==================== 將 State 同步回表單 ====================
+    function syncInputsFromState() {
+      document.getElementById('q1-income').value = state.q1.income;
+      document.getElementById('q1-expense').value = state.q1.expense;
+      document.getElementById('q1-savings').value = state.q1.savings;
+      document.getElementById('q1-debt').value = state.q1.debt;
+
+      document.getElementById('q4-0').value = state.q4[0];
+      document.getElementById('q4-1').value = state.q4[1];
+      document.getElementById('q4-2').value = state.q4[2];
+      document.getElementById('q6-impact').value = state.q6.impact;
+
+      document.getElementById('q7-wake').value = state.q7.wake;
+      document.getElementById('q7-morning').value = state.q7.morning;
+      document.getElementById('q7-home').value = state.q7.home;
+      document.getElementById('q7-evening').value = state.q7.evening;
+      document.getElementById('q7-sleep').value = state.q7.sleep;
+      document.getElementById('q8-reflection').value = state.q8.reflection;
+
+      document.getElementById('q9-now').value = state.q9.now;
+      document.getElementById('q9-future').value = state.q9.future;
+      document.getElementById('q9-gap').value = state.q9.gap;
+
+      document.getElementById('q10-main').value = state.q10.main;
+      document.getElementById('q10-downgrade').value = state.q10.downgrade;
+      document.getElementById('q11-time').value = state.q11.time;
+      document.getElementById('q11-action').value = state.q11.action;
+    }
+
+    // ==================== 工具函式 ====================
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-ink text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-lg fade-in max-w-xs sm:max-w-sm';
+      toast.textContent = msg;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // ==================== 初始化 ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      syncInputsFromState();
+      renderQ1Calculations();
+      renderQ2();
+      renderQ3Sliders();
+      renderQ5AndQ6();
+      renderQ8People();
+      renderQ9Tags();
+      updateProgress();
+      switchTab(1);
+    });
+  </script>
+</body>
+</html>
